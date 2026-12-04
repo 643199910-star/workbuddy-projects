@@ -1,0 +1,7 @@
+{
+  "target": "成都锦城学院教务处通知公告 https://jwb.scujcc.edu.cn/index/tzgg.htm，分页 /index/tzgg/2.htm，详情页 /info/{栏目id}/{文章id}.htm",
+  "data": "通知标题、发布日期、详情链接、栏目分类（通知/考试）、正文全文、附件名称与链接",
+  "mode": "dynamic",
+  "scale": "medium",
+  "language": "zh-CN"
+}

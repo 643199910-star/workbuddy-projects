@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小苏 · 3D 形象</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  :root{--bg:#0b0f16;--line:#22303f;--txt:#eaf1fa;--dim:#8fa3ba;--accent:#6ea8fe}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+       height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  header{padding:15px 22px 12px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  h1{font-size:22px;margin:0;font-weight:600}
+  header .tag{font-size:13px;color:var(--dim)}
+  #stage{position:relative;flex:1;min-height:0;
+         background:radial-gradient(circle at 50% 38%,#182433 0%,#0d141d 55%,#080c12 100%)}
+  model-viewer{width:100%;height:100%;display:block;background:transparent;--poster-color:transparent}
+  #loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+           gap:14px;background:#0b0f16ee;transition:opacity .35s;z-index:5}
+  #loading.done{opacity:0;pointer-events:none}
+  #bar{width:min(320px,60vw);height:6px;border-radius:99px;background:#1d2836;overflow:hidden}
+  #bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4d8ef7,#7fd1c8);transition:width .25s}
+  #loading p{margin:0;color:var(--dim);font-size:14px}
+  #err{position:absolute;inset:auto 20px 96px 20px;background:#2a1518;border:1px solid #5b2730;color:#ffb4b4;
+       padding:14px 16px;border-radius:10px;font-size:14px;display:none;z-index:6;line-height:1.6}
+  #dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:7px;flex-wrap:wrap;
+        justify-content:center;padding:8px;background:#0e1620d9;border:1px solid var(--line);border-radius:14px;
+        backdrop-filter:blur(8px);z-index:4;max-width:calc(100% - 20px)}
+  button{font-family:inherit;font-size:14px;color:var(--txt);background:#18222f;border:1px solid #26384a;
+         padding:9px 14px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap}
+  button:hover{background:#22344a;border-color:#3a5876}
+  button.on{background:#1c3a5e;border-color:var(--accent);color:#cfe3ff}
+  button.src{background:#20303f}
+  .sep{width:1px;background:var(--line);margin:4px 2px}
+  #meta{position:absolute;top:14px;left:16px;font-size:13px;color:#a7bacd;line-height:1.8;pointer-events:none;max-width:48%;
+        text-shadow:0 1px 3px #000a}
+  #meta b{color:#d7e4f2;font-weight:600}
+  @media (max-width:700px){h1{font-size:18px}header .tag{display:none}button{padding:8px 11px;font-size:13px}#meta{font-size:11.5px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>小苏 · 3D 形象</h1>
+  <span class="tag">拖动旋转 · 滚轮缩放 · 右键平移</span>
+</header>
+
+<div id="stage">
+  <model-viewer id="mv" alt="小苏 3D 模型"
+      camera-controls auto-rotate auto-rotate-delay="800" rotation-per-second="15deg"
+      interaction-prompt="none" touch-action="pan-y"
+      environment-image="neutral" shadow-intensity="0.85" shadow-softness="1"
+      exposure="0.92" tone-mapping="aces" loading="eager" reveal="auto">
+  </model-viewer>
+
+  <div id="meta">
+    <b>当前</b> <span id="mname">近景半身像</span><br>
+    <b>文件</b> <span id="msize">—</span><br>
+    <b>说明</b> 150 万面 + PBR 贴图 · 全身 A-pose 重建
+  </div>
+
+  <div id="loading">
+    <div id="bar"><i></i></div>
+    <p id="loadtxt">正在载入模型…</p>
+  </div>
+
+  <div id="err"></div>
+
+  <div id="dock">
+    <button class="src" data-model="apose">裤装版 · 头正</button>
+    <button class="src on" data-model="dressv2">裙装版 · 小性感</button>
+    <button class="src" data-model="bust">近景半身 · 旧</button>
+    <button class="src" data-model="full">全身 · 旧</button>
+    <div class="sep"></div>
+    <button data-view="front">正面</button>
+    <button data-view="three">45°</button>
+    <button data-view="side">侧面</button>
+    <button data-view="back">背面</button>
+    <div class="sep"></div>
+    <button data-zoom="in">推近</button>
+    <button data-zoom="out">拉远</button>
+    <div class="sep"></div>
+    <button id="rot" class="on">自动旋转</button>
+  </div>
+</div>
+
+<script type="module">
+  const mv = document.getElementById('mv');
+  const box = document.getElementById('loading');
+  const txt = document.getElementById('loadtxt');
+  const bar = document.querySelector('#bar > i');
+  const errBox = document.getElementById('err');
+  const mname = document.getElementById('mname');
+  const msize = document.getElementById('msize');
+
+  const MODELS = {
+    apose: { src: './小苏3D模型-全身Apose版.glb', name: '裤装版 · 头部正确', size: '73 MB · GLB · 150 万面 · PBR', orbit: '0deg 86deg 108%' },
+    dressv2: { src: './小苏3D模型-裙装v2.glb', name: '裙装版 · 小性感', size: '72 MB · GLB · 150 万面 · PBR', orbit: '0deg 86deg 108%' },
+    bust:  { src: './小苏3D模型-近景版.glb',      name: '近景半身像（旧）',        size: '83 MB · GLB · 150 万面', orbit: '0deg 82deg 105%' },
+    full:  { src: './小苏3D模型.glb',             name: '全身像（旧）',           size: '46 MB · GLB · 50 万面',  orbit: '32deg 74deg 112%' }
+  };
+  let cur = 'apose';
+  let dist = 1;
+
+  function applyOrbit(extra = 1){
+    const m = MODELS[cur];
+    const [yaw, pitch, base] = m.orbit.split(' ');
+    const p = parseFloat(base);
+    mv.setAttribute('camera-target', 'auto auto auto');
+    mv.setAttribute('camera-orbit', `${yaw} ${pitch} ${(p * extra).toFixed(0)}%`);
+  }
+
+  function load(key){
+    cur = key; dist = 1;
+    mname.textContent = MODELS[key].name;
+    msize.textContent = MODELS[key].size;
+    document.querySelectorAll('[data-model]').forEach(b => b.classList.toggle('on', b.dataset.model === key));
+    box.classList.remove('done');
+    bar.style.width = '0%';
+    txt.textContent = '正在载入模型…';
+    errBox.style.display = 'none';
+    mv.setAttribute('src', MODELS[key].src);
+  }
+
+  mv.addEventListener('progress', (e) => {
+    const p = e.detail.totalProgress;
+    if (p >= 0 && p <= 1) bar.style.width = Math.round(p * 100) + '%';
+    if (p > 0 && p < 1) txt.textContent = '正在载入… ' + Math.round(p * 100) + '%';
+  });
+  mv.addEventListener('load', () => {
+    bar.style.width = '100%';
+    txt.textContent = '载入完成';
+    setTimeout(() => box.classList.add('done'), 200);
+    applyOrbit(1);
+  });
+  mv.addEventListener('error', () => {
+    box.classList.add('done');
+    errBox.style.display = 'block';
+    errBox.innerHTML = '模型加载失败：请确认 <b>小苏3D模型-近景版.glb</b> 与本页在同一文件夹，'
+      + '并通过预览面板打开本页（不要在资源管理器里直接双击 .glb）。';
+  });
+
+  document.querySelectorAll('[data-model]').forEach(b => {
+    b.addEventListener('click', () => load(b.dataset.model));
+  });
+
+  const VIEWS = { front: '0deg 82deg', three: '38deg 80deg', side: '90deg 80deg', back: '180deg 82deg' };
+  document.querySelectorAll('[data-view]').forEach(b => {
+    b.addEventListener('click', () => {
+      const [yaw, pitch] = VIEWS[b.dataset.view].split(' ');
+      mv.setAttribute('camera-target', 'auto auto auto');
+      mv.setAttribute('camera-orbit', `${yaw} ${pitch} ${(105 * dist).toFixed(0)}%`);
+    });
+  });
+
+  document.querySelectorAll('[data-zoom]').forEach(b => {
+    b.addEventListener('click', () => {
+      dist = Math.min(2.2, Math.max(0.45, dist * (b.dataset.zoom === 'in' ? 0.78 : 1.28)));
+      applyOrbit(dist);
+    });
+  });
+
+  const rot = document.getElementById('rot');
+  rot.addEventListener('click', () => {
+    if (mv.hasAttribute('auto-rotate')) { mv.removeAttribute('auto-rotate'); rot.classList.remove('on'); }
+    else { mv.setAttribute('auto-rotate', ''); rot.classList.add('on'); }
+  });
+
+  load('dressv2');
+</script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全方位能力提升方案 · 2026-12-04</title>
+<style>
+  :root{
+    --bg:#0d1117; --card:#161b22; --card2:#1c2128; --line:#30363d;
+    --tx:#e6edf3; --tx2:#9aa4b2; --tx3:#6e7681;
+    --ok:#3fb950; --warn:#d29922; --bad:#f85149; --info:#58a6ff; --purple:#bc8cff;
+    --fs:20px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--bg);color:var(--tx);
+       font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+       font-size:var(--fs);line-height:1.75}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 80px}
+  h1{font-size:calc(var(--fs)*1.75);margin:0 0 6px;line-height:1.3}
+  h2{font-size:calc(var(--fs)*1.35);margin:38px 0 14px;padding-bottom:8px;
+     border-bottom:2px solid var(--line);color:var(--info)}
+  h3{font-size:calc(var(--fs)*1.1);margin:22px 0 10px;color:var(--purple)}
+  p{margin:8px 0}
+  .sub{color:var(--tx2);font-size:calc(var(--fs)*0.85)}
+  .bar{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.96);
+       border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:18px}
+  .bar-in{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;
+          align-items:center;gap:10px;flex-wrap:wrap}
+  button{background:var(--card2);color:var(--tx);border:1px solid var(--line);
+         border-radius:8px;padding:6px 14px;font-size:calc(var(--fs)*0.85);cursor:pointer}
+  button:hover{border-color:var(--info)}
+  .badge{display:inline-block;padding:1px 9px;border-radius:12px;font-size:calc(var(--fs)*0.72);
+         font-weight:700;line-height:1.6;white-space:nowrap}
+  .b-ok{background:rgba(63,185,80,.16);color:var(--ok);border:1px solid rgba(63,185,80,.4)}
+  .b-warn{background:rgba(210,153,34,.16);color:var(--warn);border:1px solid rgba(210,153,34,.4)}
+  .b-bad{background:rgba(248,81,73,.16);color:var(--bad);border:1px solid rgba(248,81,73,.4)}
+  .b-info{background:rgba(88,166,255,.16);color:var(--info);border:1px solid rgba(88,166,255,.4)}
+  .b-gray{background:rgba(110,118,129,.16);color:var(--tx2);border:1px solid var(--line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+        padding:16px 20px;margin:12px 0}
+  .src{color:var(--tx3);font-size:calc(var(--fs)*0.72);font-style:normal}
+  .tag{display:inline-block;background:var(--card2);border:1px solid var(--line);
+       border-radius:6px;padding:0 7px;margin:1px 3px 1px 0;
+       font-size:calc(var(--fs)*0.7);color:var(--info)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;
+        font-size:calc(var(--fs)*0.85);table-layout:fixed}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;
+        vertical-align:top;word-break:break-word}
+  th{background:var(--card2);color:var(--tx2);font-weight:700}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  ul,ol{margin:8px 0;padding-left:24px}
+  li{margin:5px 0}
+  .note{background:rgba(88,166,255,.08);border-left:4px solid var(--info);
+        padding:10px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+  .caution{background:rgba(248,81,73,.08);border-left:4px solid var(--bad);
+        padding:10px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .lead{font-size:calc(var(--fs)*0.95);color:var(--tx2)}
+  code{background:var(--card2);padding:1px 6px;border-radius:4px;
+       font-family:Consolas,monospace;font-size:calc(var(--fs)*0.85)}
+  @media print{
+    body{background:#fff;color:#111;font-size:12pt}
+    .bar{display:none}
+    .card,table th,table td{background:#fff!important;border-color:#999;color:#111}
+    h2{color:#1a4d80} h3{color:#5b2a86} .src,.tag{color:#555}
+    .wrap{max-width:none;padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <strong>字号</strong>
+  <button onclick="document.documentElement.style.setProperty('--fs','17px')">A−</button>
+  <button onclick="document.documentElement.style.setProperty('--fs','20px')">标准</button>
+  <button onclick="document.documentElement.style.setProperty('--fs','24px')">A+</button>
+  <button onclick="document.documentElement.style.setProperty('--fs','28px')">特大</button>
+  <span class="sub">打印自动切白底</span>
+</div></div>
+
+<div class="wrap">
+  <h1>全方位能力提升方案</h1>
+  <p class="sub">生成日期 2026-12-04 · 数据采集时点 2026-12-04 12:45–12:47 GMT+8 · 适用对象 张鸿仁</p>
+
+  <div class="note">
+    <strong>阅读约定</strong>：本方案只写有据可查的内容。每条结论后附来源标签（连接器名 + 日期）；
+    凡属推断，明确写「推断」；连接器不可用或本次未取到数据的，在第 0 节如实列出，绝不编造。
+    「目标差距」基于可观测记录反推，<strong>不是你明示的目标</strong>——若与你的真实想法不符，以你为准。
+  </div>
+
+  <h2>0 · 数据采集结果总表（12 个连接器逐一实测）</h2>
+  <table>
+    <colgroup><col style="width:15%"><col style="width:13%"><col style="width:44%"><col style="width:28%"></colgroup>
+    <tr><th>连接器</th><th>本次状态</th><th>实际取到的数据</th><th>说明</th></tr>
+    <tr><td>GitHub</td><td><span class="badge b-ok">有数据</span></td>
+      <td>账号 <code>643199910-star</code>，2026-10-11 注册，公开仓库 0、gist 0、关注者 0</td>
+      <td><span class="src">[github get_me 2026-12-04]</span></td></tr>
+    <tr><td>百度网盘</td><td><span class="badge b-ok">有数据</span></td>
+      <td>账号名「轸翼拾捌渡」。根目录 5 个文件夹；「来自：AI笔记」含 3 份乐理笔记（拜厄钢琴基本教程 01-54 课、林文信流行键盘教程 02、苹果导入），另见「哈农下」文件夹、「我的资源/网络教学资料」</td>
+      <td><span class="src">[baidu-netdisk file_list 2026-12-04]</span></td></tr>
+    <tr><td>得到大脑 Get笔记</td><td><span class="badge b-warn">近乎空</span></td>
+      <td>仅 1 条笔记：「Hi，欢迎来到得到大脑」（平台欢迎语，2026-11-22），无实质个人笔记</td>
+      <td><span class="src">[getnote list_notes 2026-12-04]</span></td></tr>
+    <tr><td>ima 知识库</td><td><span class="badge b-warn">近乎空</span></td>
+      <td>个人知识库 1 个，仅 1 份《ima 知识库使用指南.pdf》，浏览/问答次数 0</td>
+      <td><span class="src">[ima get_knowledge_base_list / get_knowledge_list 2026-12-04]</span></td></tr>
+    <tr><td>乐享知识库</td><td><span class="badge b-info">部分</span></td>
+      <td>仅取到身份信息：成员「轸翼拾捌渡」，组织「轸翼拾捌渡的组织」，有个人知识库</td>
+      <td>本次未取到文档清单，故不评价其内容量 <span class="src">[lexiang whoami 2026-12-04]</span></td></tr>
+    <tr><td>八爪鱼</td><td><span class="badge b-warn">仅官方示例</span></td>
+      <td>3 个任务，全部为「示例任务」（微博 / 公共资源交易平台 / 京东），状态 Ready，描述为空</td>
+      <td><span class="src">[bazhuayu search_tasks 2026-12-04]</span></td></tr>
+    <tr><td>CloudBase</td><td><span class="badge b-warn">空转</span></td>
+      <td>1 个环境 <code>liberal-albatross</code>（体验版，2026-11-20 创建）。PostgreSQL 已启用，但 Auth 状态 0（未启用）、数据库列表为空；有存储/云函数/静态托管资源</td>
+      <td><span class="src">[cloudbase DescribeEnvs 2026-12-04]</span></td></tr>
+    <tr><td>QQ邮箱</td><td><span class="badge b-ok">有数据</span></td>
+      <td><code>643199910@qq.com</code>，发件箱空；收件箱最近 10 封全为订阅/通知类（NVIDIA、Google、ChatGPT、Ubisoft 等），均未读，且还有更多</td>
+      <td><span class="src">[qq-mail GetMe / ListMessages 2026-12-04]</span></td></tr>
+    <tr><td>Agent Mail</td><td><span class="badge b-bad">不可用</span></td>
+      <td>连接器列表显示 connected，但实际调用返回 <code>not_bound</code>：「Agent 邮箱尚未开通」</td>
+      <td>本次无数据。需你到「更多 - 我的邮箱」开通 <span class="src">[agent-mail GetMe 2026-12-04]</span></td></tr>
+    <tr><td>Aholo Lux3D</td><td><span class="badge b-warn">受限</span></td>
+      <td>可用积分 0，非会员，仅有 5 次 meshgen 免费试用</td>
+      <td>高质量 3D 生成需充值（花钱，属红线，未操作） <span class="src">[lux3d getlux3daccountbalance 2026-12-04]</span></td></tr>
+    <tr><td>腾讯会议</td><td><span class="badge b-gray">未取到</span></td>
+      <td>连接器显示已连接，但本次工具检索未暴露可用的读取接口</td>
+      <td>无法评估会议/学习记录，不编造</td></tr>
+    <tr><td>腾讯文档</td><td><span class="badge b-gray">未取到</span></td>
+      <td>连接器显示已连接，但本次工具检索未暴露可用的文档列表接口</td>
+      <td>无法评估文档产出，不编造</td></tr>
+  </table>
+  <p class="lead">另：本地工作目录与项目记忆提供了可直接核对的旁证——高数作业解答（<code>作业6-解答.txt</code>）、学习通打卡指引、电脑体检报告、3D 形象多版迭代、浏览器/GUI/自动化能力实测记录。<span class="src">[本地工作目录 + .workbuddy/memory 2026-11-15~12-04]</span></p>
+
+  <h2>1 · 现状评估</h2>
+
+  <h3>1.1 现有优势（均有证据）</h3>
+  <div class="grid">
+    <div class="card"><strong>① 工具编排与自动化意识</strong><br>
+      11 个连接器已连、约 47 项技能已装、设了每天 09:00 的自动体检，并自行完成提权与大量系统改造。
+      <div class="src">来源：list_installed_plugins / skill_management / 项目记忆 2026-11-16、2026-12-04</div></div>
+    <div class="card"><strong>② 系统性问题定位能力</strong><br>
+      定位过热根因（00:03 的计划任务唤醒）、用无损方式把内存从 97.5% 降到 83.8%、找出 3D 低头源于源图遮颈。
+      <div class="src">来源：项目记忆 2026-11-16.md（散热 / 内存 / 3D 三节）</div></div>
+    <div class="card"><strong>③ 明确的审美与质量判断</strong><br>
+      对 3D 形象多轮给出具体反馈（脸丑、穿搭土、头低、要小性感），并长期偏好深色大字、可调字号的界面。
+      <div class="src">来源：项目记忆 2026-11-16.md + USER.md</div></div>
+    <div class="card"><strong>④ 兴趣跨度广</strong><br>
+      高数作业、英语、钢琴/键盘（拜厄、哈农、林文信教程笔记）、3D 建模、电脑技术同时在进行。
+      <div class="src">来源：本地作业文件 + baidu-netdisk file_list 2026-12-04</div></div>
+    <div class="card"><strong>⑤ 安全边界清楚</strong><br>
+      系统改动要求留回滚；明确拒绝伪造实地打卡；拒绝安装论文降重/去 AI 化类技能。
+      <div class="src">来源：项目记忆 2026-11-16~19.md + USER.md</div></div>
+  </div>
+
+  <h3>1.2 能力短板（均有证据）</h3>
+  <table>
+    <colgroup><col style="width:22%"><col style="width:50%"><col style="width:28%"></colgroup>
+    <tr><th>短板</th><th>证据</th><th>来源</th></tr>
+    <tr><td>知识沉淀近乎空白</td>
+      <td>得到大脑只有 1 条平台欢迎语；ima 库只有 1 份使用指南且浏览 0 次；乐享未取到内容。网盘里那 3 份是导入的课程笔记，不是自己产出的。</td>
+      <td><span class="src">[getnote / ima / baidu-netdisk 2026-12-04]</span></td></tr>
+    <tr><td>编程产出为零</td>
+      <td>GitHub 注册近 2 个月，公开仓库 0、gist 0。已装多个编程类技能，但没有提交记录可查。</td>
+      <td><span class="src">[github get_me 2026-12-04]</span></td></tr>
+    <tr><td>云资源建了没用</td>
+      <td>CloudBase 体验版环境已建半个月，Auth 未启用、数据库为空，等于空壳。</td>
+      <td><span class="src">[cloudbase DescribeEnvs 2026-12-04]</span></td></tr>
+    <tr><td>采集能力未实战</td>
+      <td>八爪鱼 3 个任务全是官方模板，没有一个自建任务。</td>
+      <td><span class="src">[bazhuayu search_tasks 2026-12-04]</span></td></tr>
+    <tr><td>邮箱偏被动（推断成分已标注）</td>
+      <td>事实：QQ邮箱最近 10 封收件全为订阅/通知且全部未读，发件箱为空。<strong>推断</strong>：邮箱主要被当作订阅接收器，而非主动输出/沟通渠道。</td>
+      <td><span class="src">[qq-mail ListMessages 2026-12-04]</span></td></tr>
+    <tr><td>兴趣受资源约束</td>
+      <td>Lux3D 积分 0；此前 Hunyuan 每日 5 次上限导致 3D 迭代中断，最终搁置。</td>
+      <td><span class="src">[lux3d balance 2026-12-04 + 项目记忆 2026-11-16]</span></td></tr>
+  </table>
+
+  <h3>1.3 目标差距（推断，非你明示）</h3>
+  <div class="note">
+    下面三条是从你的实际行为反推的「应有目标 vs 现状」差距。<strong>如果你并不追求这些，请直接否定，我按你的目标重写。</strong>
+  </div>
+  <ol>
+    <li><strong>从「会调用工具」到「有可交付成果」</strong>——工具层已相当完备，但仓库、知识库、云应用三处产出都接近零。<span class="src">[github / getnote / ima / cloudbase 2026-12-04]</span></li>
+    <li><strong>从「收藏资料」到「内化成自己的东西」</strong>——网盘有教程笔记、技能装了 47 项，但个人笔记几乎为空。<span class="src">[baidu-netdisk / getnote / skill_management 2026-12-04]</span></li>
+    <li><strong>从「一次性折腾」到「持续可复利的习惯」</strong>——目前只有电脑体检是自动化的；学习、编程、音乐都没有记录—复盘闭环。<span class="src">[项目记忆 2026-11-16~12-04 中的自动化清单]</span></li>
+  </ol>
+
+  <h2>2 · 短期行动清单（1–2 周，先打通闭环）</h2>
+  <table>
+    <colgroup><col style="width:6%"><col style="width:26%"><col style="width:16%"><col style="width:14%"><col style="width:20%"><col style="width:18%"></colgroup>
+    <tr><th>#</th><th>行动</th><th>练习方式</th><th>衡量指标</th><th>为什么（来源）</th><th>需你确认</th></tr>
+    <tr><td>S1</td><td>在得到大脑建立唯一知识入口，每周写 3 条自己的笔记（学什么、卡在哪、怎么解决）</td>
+      <td>每次学完立刻写，不求长，100–200 字</td><td>2 周内 ≥6 条非欢迎语笔记</td>
+      <td>现有笔记仅 1 条欢迎语 <span class="src">[getnote]</span></td><td>要不要用「得到大脑」作为唯一入口</td></tr>
+    <tr><td>S2</td><td>GitHub 建第一个私有仓库并做一次真实提交</td>
+      <td>把 <code>agent-toolkit</code> 里的体检脚本整理后提交</td><td>仓库 ≥1、commit ≥1、README 写清用途</td>
+      <td>0 仓库 0 gist <span class="src">[github]</span></td><td><strong>需你点头</strong>（你已要求先确认仓库名/分支）</td></tr>
+    <tr><td>S3</td><td>八爪鱼把 1 个示例任务改成自己的采集任务</td>
+      <td>选一个你真关心的站点，改选择器跑一次</td><td>≥1 个自建任务且成功导出一次数据</td>
+      <td>3 个任务全为示例 <span class="src">[bazhuayu]</span></td><td>采集什么站点由你定；<strong>跑付费模板前必问</strong></td></tr>
+    <tr><td>S4</td><td>QQ邮箱做一次订阅清理，把通知类归档/退订</td>
+      <td>每天处理 5 封，累积清完未读积压</td><td>未读数降到 20 以下</td>
+      <td>10 封全为订阅且未读 <span class="src">[qq-mail]</span></td><td><strong>删邮件属敏感操作，需你明确授权</strong></td></tr>
+    <tr><td>S5</td><td>把 3 份乐理笔记转成一份可执行的练琴清单</td>
+      <td>按拜厄 01-54 课拆成周目标</td><td>产出 1 份清单 + 每周 ≥3 次练习打卡</td>
+      <td>网盘有教程笔记 <span class="src">[baidu-netdisk]</span></td><td>练琴是否真是当前目标（兴趣由文件推断）</td></tr>
+  </table>
+
+  <h2>3 · 中期行动清单（1–3 个月，形成产出）</h2>
+  <table>
+    <colgroup><col style="width:6%"><col style="width:26%"><col style="width:16%"><col style="width:14%"><col style="width:20%"><col style="width:18%"></colgroup>
+    <tr><th>#</th><th>行动</th><th>练习方式</th><th>衡量指标</th><th>为什么（来源）</th><th>需你确认</th></tr>
+    <tr><td>M1</td><td>高数建立复习笔记体系（洛必达、单调性、凹凸性等）</td>
+      <td>每章一份「白话→直觉→形式→例题→误区」笔记，配间隔重复排期</td><td>覆盖章节数、每周复习完成率 ≥80%</td>
+      <td>已有作业解答，缺体系笔记 <span class="src">[本地作业文件 + 项目记忆]</span></td><td>当前学到哪一章</td></tr>
+    <tr><td>M2</td><td>英语用批改型助手做输出训练（作文/翻译）</td>
+      <td>每周 1 篇短文，让助手批改并归纳错误</td><td>8 周 ≥8 篇，同类错误重复率下降</td>
+      <td>技能已装但无使用痕迹 <span class="src">[skill_management]</span></td><td>目标是四六级/期末还是日常</td></tr>
+    <tr><td>M3</td><td>CloudBase 从空环境跑通一个小应用</td>
+      <td>启用 Auth + 建一张表 + 一个云函数，做最小可用版本</td><td>能登录、能读写一条数据</td>
+      <td>环境空转半月 <span class="src">[cloudbase]</span></td><td>做不做得下去，还是先搁置</td></tr>
+    <tr><td>M4</td><td>编程形成稳定提交习惯</td>
+      <td>每写完一个脚本就提交，写清 commit message</td><td>3 个月 ≥20 次提交，≥3 个可复用脚本</td>
+      <td>0 提交记录 <span class="src">[github]</span></td><td>是否愿意把代码公开（建议私有）</td></tr>
+    <tr><td>M5</td><td>知识库从「存资料」转为「写结论」</td>
+      <td>每月整理一份主题卡片组，用自己的话复述</td><td>ima 或得到大脑 ≥1 个主题、≥10 张卡</td>
+      <td>现有库近乎空 <span class="src">[getnote / ima]</span></td><td>选哪个平台沉淀</td></tr>
+  </table>
+
+  <h2>4 · 长期行动清单（3–12 个月，形成复利）</h2>
+  <table>
+    <colgroup><col style="width:6%"><col style="width:26%"><col style="width:16%"><col style="width:14%"><col style="width:20%"><col style="width:18%"></colgroup>
+    <tr><th>#</th><th>行动</th><th>练习方式</th><th>衡量指标</th><th>为什么（来源）</th><th>需你确认</th></tr>
+    <tr><td>L1</td><td>建立「输入→沉淀→输出→复盘」固定闭环</td>
+      <td>每周日固定复盘：本周学了什么、产出了什么、下周改什么</td><td>连续 12 周复盘记录不断档</td>
+      <td>目前仅电脑体检自动化 <span class="src">[项目记忆]</span></td><td>要不要我设一个每周自动提醒</td></tr>
+    <tr><td>L2</td><td>把技能库从「装得多」收敛到「用得熟」</td>
+      <td>每月挑 2 个技能深度使用，其余先保留不用</td><td>常用技能 ≤15 个，每个有 ≥3 次真实使用记录</td>
+      <td>已装约 47 项 <span class="src">[skill_management]</span></td><td>哪些技能对你真有用，需要你反馈</td></tr>
+    <tr><td>L3</td><td>音乐从「有笔记」到「有演奏记录」</td>
+      <td>每周录一次练习音频，自己回听对比</td><td>≥20 段记录，能完整弹完拜厄前 20 课</td>
+      <td>网盘有拜厄/哈农/林文信笔记 <span class="src">[baidu-netdisk]</span></td><td>是否有琴、目标曲目是什么</td></tr>
+    <tr><td>L4</td><td>3D 能力按预算决定路线</td>
+      <td>免费路线：继续用现有开源引擎 + 已有模型；付费路线：Lux3D 充值后做绑骨动作</td><td>产出 ≥1 个满意的完整模型</td>
+      <td>Lux3D 积分 0，此前迭代中断 <span class="src">[lux3d + 项目记忆]</span></td><td><strong>充值属花钱，必须先问你</strong></td></tr>
+  </table>
+
+  <h2>5 · 学习优先级（先做什么）</h2>
+  <table>
+    <colgroup><col style="width:10%"><col style="width:30%"><col style="width:60%"></colgroup>
+    <tr><th>级别</th><th>方向</th><th>判定依据</th></tr>
+    <tr><td><span class="badge b-bad">P0</span></td><td>知识沉淀闭环（S1、M5、L1）</td><td>四connector 交叉显示沉淀几乎为零，是当前最大漏斗 <span class="src">[getnote / ima / lexiang / baidu-netdisk]</span></td></tr>
+    <tr><td><span class="badge b-bad">P0</span></td><td>代码产出（S2、M4）</td><td>你已明确要求用 GitHub 管代码，但仓库为 0 <span class="src">[github + 用户指令 2026-12-04]</span></td></tr>
+    <tr><td><span class="badge b-warn">P1</span></td><td>专业知识（M1 高数、M2 英语）</td><td>学生身份 + 已有作业记录，是现实主线 <span class="src">[本地作业文件 + USER.md]</span></td></tr>
+    <tr><td><span class="badge b-warn">P1</span></td><td>采集实战（S3）</td><td>工具已连但全为示例，一次实战即可打通 <span class="src">[bazhuayu]</span></td></tr>
+    <tr><td><span class="badge b-info">P2</span></td><td>音乐（S5、L3）、云开发（M3）、3D（L4）</td><td>有明确兴趣或资源基础，但依赖你的目标确认与预算 <span class="src">[baidu-netdisk / cloudbase / lux3d]</span></td></tr>
+    <tr><td><span class="badge b-gray">P3</span></td><td>邮箱整理（S4）、技能精简（L2）</td><td>影响体验但非能力主线，且涉及敏感操作 <span class="src">[qq-mail / skill_management]</span></td></tr>
+  </table>
+
+  <h2>6 · 衡量指标汇总（可核对）</h2>
+  <ul>
+    <li><strong>知识沉淀</strong>：得到大脑/ima 中「自己写的」条目数（目标：2 周 ≥6，3 月 ≥30）。核对方式：list_notes / get_knowledge_list。</li>
+    <li><strong>代码产出</strong>：GitHub 提交数与仓库数（目标：2 周 ≥1 commit，3 月 ≥20）。核对方式：get_me / list_commits。</li>
+    <li><strong>采集实战</strong>：八爪鱼自建任务数（目标：2 周 ≥1 非示例任务并导出一次）。核对方式：search_tasks。</li>
+    <li><strong>云应用</strong>：CloudBase Auth 是否启用、表是否有数据（目标：3 月内各 ≥1）。核对方式：DescribeEnvs。</li>
+    <li><strong>学业</strong>：复习笔记覆盖章节数、每周复习完成率（目标 ≥80%）。核对方式：本地笔记文件。</li>
+    <li><strong>习惯</strong>：连续复盘周数（目标 12 周不断档）。核对方式：本地日志/自动化记录。</li>
+    <li><strong>音乐</strong>：练习打卡次数、可完整弹奏曲目数。核对方式：本地练习记录。</li>
+  </ul>
+
+  <h2>7 · 需要你确认的事项（我不擅自决定）</h2>
+  <div class="caution">
+    <ol>
+      <li><strong>GitHub 建仓库</strong>：名称（建议 <code>workbuddy-projects</code>）、私有还是公开、默认分支。你已要求「先确认目标仓库和当前分支」。</li>
+      <li><strong>QQ邮箱清理</strong>：涉及删/归档邮件，属敏感操作，要你明确授权范围。</li>
+      <li><strong>Agent Mail</strong>：显示已连接但未开通，是否现在开通。</li>
+      <li><strong>CloudBase</strong>：继续投入做成小应用，还是暂时搁置。</li>
+      <li><strong>八爪鱼</strong>：采集目标站点；付费模板一律先问。</li>
+      <li><strong>3D / Lux3D</strong>：是否接受充值；不接受则走免费路线。</li>
+      <li><strong>目标校准</strong>：第 1.3 节的「目标差距」是推断。若你的真实优先级不同，告诉我，我重排 P0/P1。</li>
+    </ol>
+  </div>
+
+  <h2>8 · 完整性摘要与未覆盖项</h2>
+  <h3>完整性摘要</h3>
+  <ul>
+    <li>应查连接器 12 个，实际调用 12 个；取到有效数据 6 个（GitHub、百度网盘、得到大脑、ima、八爪鱼、CloudBase、QQ邮箱共 7 项，其中 3 项内容近乎空）、部分数据 1 个（乐享，仅身份）、不可用 1 个（Agent Mail）、未取到 2 个（腾讯会议、腾讯文档）。</li>
+    <li>优势 5 条、短板 6 条、目标差距 3 条，全部附来源；「推断」字样已显式标注。</li>
+    <li>行动清单按短/中/长三期覆盖专业技能（高数、英语、编程、音乐、3D）、通用能力（知识管理、信息采集、邮箱管理）与执行习惯（复盘、技能收敛），每项含练习方式、衡量指标、来源、待确认项。</li>
+  </ul>
+  <h3>未覆盖 / 不确定项（如实列出）</h3>
+  <ul>
+    <li><strong>腾讯会议、腾讯文档</strong>：连接器显示已连接，但本次未暴露可用读取接口，未能纳入评估。不排除其中存有大量学习/工作材料。</li>
+    <li><strong>乐享知识库</strong>：只取到身份，未取到文档清单，其内容量未知。</li>
+    <li><strong>Agent Mail</strong>：未开通，完全无数据。</li>
+    <li><strong>微信 / QQ 聊天、学习通 App 内数据</strong>：不在本次连接器范围内（此前你只允许分析你主动提供的材料），故未纳入。</li>
+    <li><strong>真实目标、专业、年级、考试安排</strong>：你本次未说明，方案中的学业路径基于有限旁证推断，需你校准。</li>
+    <li><strong>音乐练习的现实条件</strong>：是否有琴、每天可投入时间，均未确认；相关建议为条件性建议。</li>
+    <li><strong>时间成本与可行性</strong>：本方案不含日程排期，也未评估每项的实际耗时，属于「方向 + 指标」层，不是执行日历。</li>
+  </ul>
+
+  <h2>9 · 四条短板的执行结果（2026-12-04 12:45–12:56 实测更新）</h2>
+  <p class="lead">你要求把「知识沉淀空白 / GitHub 0 仓库 / CloudBase 空转 / 八爪鱼仅示例」这四条完善掉。以下是<strong>实际动手的结果</strong>，不粉饰：</p>
+  <table>
+    <colgroup><col style="width:17%"><col style="width:12%"><col style="width:48%"><col style="width:23%"></colgroup>
+    <tr><th>短板</th><th>结果</th><th>实际做了什么</th><th>证据 / 限制</th></tr>
+    <tr><td>知识沉淀空白</td><td><span class="badge b-ok">已改善</span></td>
+      <td>写入第一条自己的笔记《2026-12-04 能力盘点：四连接器交叉验证的结论》，含事实、判断、动作、衡量四项。</td>
+      <td>list_notes 从 1 条变 2 条，新增项 source=openapi <span class="src">[getnote 12:51]</span></td></tr>
+    <tr><td>GitHub 0 仓库</td><td><span class="badge b-bad">受阻</span></td>
+      <td>尝试创建私有仓库 <code>workbuddy-projects</code>，被拒。</td>
+      <td>HTTP 403 Resource not accessible by integration——集成令牌无建仓权限。需你在 GitHub 端授权，或手动建库后告诉我 <span class="src">[github create_repository 12:50]</span></td></tr>
+    <tr><td>CloudBase 空转</td><td><span class="badge b-ok">已打通</span></td>
+      <td>建表 <code>notes</code>（走迁移 20261204125230_create_notes_table）、写入 1 条记录、读回验证成功。结论修正：认证其实可用（用户名密码已启用），之前"未启用"是状态口径误读。</td>
+      <td>SELECT 返回 notes 表；记录 id=1 已读回。回滚文件：<code>agent-toolkit/cloudbase-auth-rollback.txt</code>；迁移 SQL：<code>cloudbase/migrations/20261204125230_create_notes_table.sql</code> <span class="src">[cloudbase 12:52]</span></td></tr>
+    <tr><td>八爪鱼仅示例</td><td><span class="badge b-warn">部分完成</span></td>
+      <td>用免费政务公告模板 2874 建了自建任务「锦城学院教务处通知采集」（目标 jwb.scujcc.edu.cn），任务完成但<strong>采集 0 行</strong>——模板字段不匹配学校官网结构。</td>
+      <td>任务列表确认：3 个示例 + 1 个自建，共 4 个；taskId 9a878e45...，状态 Completed、collectedRows=0。要真正抓到数据需按该校页面定制模板 <span class="src">[bazhuayu 12:54–12:56]</span></td></tr>
+  </table>
+  <div class="note">
+    <strong>小结</strong>：四条里两条实打实改善（笔记从 0→1、云环境从空表到可读写），一条部分完成（自建任务有了但没抓到数据），一条受阻（GitHub 权限）。
+    受阻和 0 行的部分我不粉饰——这正好印证了方案的核心判断：<strong>工具不是瓶颈，能不能落地才是</strong>。
+  </div>
+
+  <p class="sub" style="margin-top:34px;border-top:1px solid var(--line);padding-top:14px">
+    本方案所有事实陈述均可回溯到上述连接器调用或本地文件；无法回溯的内容已标注为推断或未覆盖。生成：2026-12-04。
+  </p>
+</div>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电脑状况 · 体检报告</title>
+<style>
+:root{--fs:20px;--bg:#0d1117;--card:#161c26;--card2:#1b2330;--line:#2c3644;--ink:#e9eef7;--dim:#9aa7b8;--ok:#4ade80;--info:#60a5fa;--warn:#fbbf24;--bad:#f87171;}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 64px;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:var(--fs);line-height:1.8}
+.wrap{max-width:960px;margin:0 auto}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card2);margin-bottom:24px}
+.toolbar .label{font-size:calc(var(--fs)*0.78);color:var(--dim);margin-right:auto}
+button{font-family:inherit;font-size:calc(var(--fs)*0.78);padding:7px 15px;border:1px solid var(--line);border-radius:10px;background:#202a38;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--info);color:var(--info)}
+h1{font-size:calc(var(--fs)*1.5);font-weight:500;margin:0 0 6px}
+.sub{font-size:calc(var(--fs)*0.8);color:var(--dim);margin:0 0 22px}
+.banner{border-radius:14px;padding:16px 20px;margin-bottom:26px;border:1px solid #3a5a3f;background:#14261a;color:var(--ok);font-size:calc(var(--fs)*1.05)}
+h2{font-size:calc(var(--fs)*1.16);font-weight:500;margin:36px 0 16px;padding:9px 16px;border-left:5px solid var(--info);background:var(--card2);border-radius:0 10px 10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:8px}
+.kpi{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 20px}
+.kpi .k{font-size:calc(var(--fs)*0.76);color:var(--dim);margin-bottom:6px}
+.kpi .v{font-size:calc(var(--fs)*1.75);font-weight:500;line-height:1.3;color:var(--info)}
+.kpi .d{font-size:calc(var(--fs)*0.74);color:var(--dim);margin-top:4px}
+.kpi.good .v{color:var(--ok)}
+.kpi.warn .v{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:calc(var(--fs)*0.88);background:var(--card);border-radius:12px;overflow:hidden}
+td{padding:10px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+td:first-child{color:var(--dim);width:34%}
+.row{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-bottom:1px solid var(--line);font-size:calc(var(--fs)*0.88)}
+.row:last-child{border-bottom:none}
+.row .ic{flex:0 0 1.6em;font-weight:500}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;margin-bottom:14px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.info{color:var(--info)}
+.note{border:1px solid #6b5320;background:#2a2211;color:#f0d18a;border-radius:14px;padding:16px 20px;margin-top:14px;font-size:calc(var(--fs)*0.88)}
+.note b{font-weight:500;color:var(--warn)}
+.foot{margin-top:34px;font-size:calc(var(--fs)*0.76);color:var(--dim);text-align:center}
+@media print{.toolbar{display:none}body{background:#fff;color:#111}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="toolbar">
+  <span class="label">体检时间 2026-11-16 15:48　·　当前字号 <span id="sizeval">20</span> px</span>
+  <button onclick="chg(-2)">A− 缩小</button>
+  <button onclick="chg(2)">A+ 放大</button>
+  <button onclick="reset()">恢复默认</button>
+  <button onclick="window.print()">打印 / 存 PDF</button>
+</div>
+
+<h1>电脑状况 · 体检报告</h1>
+<p class="sub">Windows 11 家庭版　·　刚开机 4 分钟（15:43 启动）　·　本次为只读检查，仅补了一项自启</p>
+
+<div class="banner">整体健康，可以正常用。有 3 件小事值得留意：昨晚一次过热休眠、一次意外关机、以及 3 个开机报错的残留服务。</div>
+
+<h2>一、实时状态</h2>
+<div class="grid">
+  <div class="kpi good"><div class="k">CPU 负载</div><div class="v">11%</div><div class="d">Ryzen 7 7840HS · 8核16线程</div></div>
+  <div class="kpi"><div class="k">内存占用</div><div class="v">57.9%</div><div class="d">15.2 GB 总量，可用 6.4 GB</div></div>
+  <div class="kpi good"><div class="k">C 盘可用</div><div class="v">100.5 GB</div><div class="d">共 199 GB，剩余 50.5%</div></div>
+  <div class="kpi"><div class="k">进程数</div><div class="v">241</div><div class="d">开机 4 分钟，负载很轻</div></div>
+</div>
+
+<h2>二、硬件与系统</h2>
+<table>
+<tr><td>系统</td><td>Windows 11 家庭版 · Build 26300（64 位）</td></tr>
+<tr><td>处理器</td><td>AMD Ryzen 7 7840HS w/ Radeon 780M · 8C / 16T</td></tr>
+<tr><td>内存</td><td>15.2 GB（核显共享）</td></tr>
+<tr><td>C 盘</td><td>199 GB，可用 100.5 GB（50.5%）</td></tr>
+<tr><td>D 盘</td><td>753.7 GB，可用 555.1 GB（73.7%）</td></tr>
+<tr><td>固态硬盘</td><td>YMTC PC300-1TB-B SSD · <span class="ok">Healthy / OK</span></td></tr>
+<tr><td>电池</td><td>100%，接电源；满充容量 58,021 mWh</td></tr>
+<tr><td>网络</td><td>Intel Wi-Fi 6 AX200 160MHz · <span class="ok">联网正常（HTTP 200）</span></td></tr>
+<tr><td>防护</td><td>Defender 实时防护开启 · 快速扫描 15:20 · <span class="ok">正常</span></td></tr>
+<tr><td>最近补丁</td><td>KB5132688 / KB5132061（11 月 12 日）</td></tr>
+</table>
+
+<h2>三、昨天那些改动，重启后还在吗</h2>
+<div class="box">
+  <div class="row"><span class="ic ok">✓</span><span>剪贴板历史、显示扩展名、显示隐藏文件、资源管理器默认打开「此电脑」</span></div>
+  <div class="row"><span class="ic ok">✓</span><span>开始菜单推荐关闭、标题栏强调色、搜索收成图标、聊天按钮关闭</span></div>
+  <div class="row"><span class="ic ok">✓</span><span>极简深色壁纸仍在，路径 %LOCALAPPDATA%\WorkBuddy\wallpaper.png</span></div>
+  <div class="row"><span class="ic ok">✓</span><span>系统推送 / 建议应用 / 广告 ID 仍为关闭</span></div>
+  <div class="row"><span class="ic ok">✓</span><span>4 项冗余自启（360画报、百度云、Edge、Steam）仍全部禁用</span></div>
+  <div class="row"><span class="ic ok">✓</span><span><b>Everything、Snipaste、TranslucentTB 已随开机自动运行</b>（这次真的生效了）</span></div>
+  <div class="row"><span class="ic warn">!</span><span>桌面图标现在是<b>显示</b>状态（HideIcons=0）——应是您自己调回来的，我保留了，没动它</span></div>
+  <div class="row"><span class="ic warn">!</span><span>任务栏「小组件」仍未关闭：注册表写入被本机防护拦截，只能手动关</span></div>
+  <div class="row"><span class="ic info">+</span><span><b>PowerToys 原本没注册自启</b>，重启后不运行；今天已补上开机项，下次登录生效</span></div>
+</div>
+
+<h2>四、事件日志里发现的事（24 小时内 20 条错误）</h2>
+<div class="box">
+  <div class="row"><span class="ic bad">!</span><span><b>过热休眠</b>：11/16 00:57 记录「由于严重的热事件，系统已进入休眠状态」，热区阈值 378 K ≈ 105 °C</span></div>
+  <div class="row"><span class="ic warn">!</span><span><b>意外关机</b>：15:23 系统未正常关机，15:43 才重新启动（Kernel-Power 41 / EventLog 6008）</span></div>
+  <div class="row"><span class="ic warn">!</span><span><b>3 个残留服务开机报错</b>：Temp_Monitor_Service（找不到模块）、Drv_Mgr_Service（启动超时）、FlClashHelperService（找不到文件）。三者当前都是「自动启动 / 已停止」，属于卸载后没清干净的无效项</span></div>
+  <div class="row"><span class="ic info">i</span><span>其余为 Hyper-V 虚拟交换机还原失败 1 条、Wi-Fi Direct 电源转换失败 1 条、DCOM 10010 若干，属常见噪声，基本不影响使用</span></div>
+</div>
+
+<div class="note">
+  <b>建议（都不着急，按优先级）</b><br>
+  ① <b>散热</b>：别挡住出风口、定期清灰，高负载时垫高机身；若「热休眠」反复出现，建议检查风扇与硅脂。当前实时温度需管理员权限才能读，本次没能读到具体数值。<br>
+  ② <b>残留服务</b>：这 3 个服务每次开机都报错，建议禁用（需要管理员权限，当前账户不是管理员，所以我没动）。<br>
+  ③ <b>意外关机</b>：如果不是您自己长按电源键或强制关机，留意是否复发，可在「可靠性监视器」里看趋势。<br>
+  ④ <b>小组件</b>：设置 → 个性化 → 任务栏 → 关掉「小组件」即可。<br>
+  ⑤ <b>PowerToys</b>：下次开机会自动运行；现在想用可从开始菜单打开。
+</div>
+
+<p class="foot">本报告为只读体检；唯一写入是新增 WB_PowerToys 开机项，已同步加入 undo-all.reg 可一键还原。</p>
+
+</div>
+<script>
+var root=document.documentElement,val=document.getElementById('sizeval');
+function apply(n){n=Math.max(16,Math.min(38,n));root.style.setProperty('--fs',n+'px');val.textContent=n;try{localStorage.setItem('pcfs',n)}catch(e){}}
+function chg(d){apply(parseInt(val.textContent,10)+d)}
+function reset(){apply(20)}
+var s=20;try{s=parseInt(localStorage.getItem('pcfs'))||20}catch(e){}
+apply(s);
+</script>
+</body>
+</html>
