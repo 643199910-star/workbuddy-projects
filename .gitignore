@@ -18,6 +18,7 @@ generated-images/*.json
 # 临时与缓存
 _*.py
 _*.png
+agent-toolkit/_scratch/
 __pycache__/
 *.pyc
 *.tmp
