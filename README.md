@@ -24,7 +24,9 @@ python agent-toolkit/repo_check.py --test
 python agent-toolkit/repo_check.py --json
 ```
 
-推荐解释器：`.dsh/dsh-primary-runtime/dependencies/python/python.exe`，不要用 Windows 商店别名。
+解释器：直接敲 `python` 可用（解析到 `.workbuddy/binaries/python/...`，3.13）。
+也可用 `.dsh/dsh-primary-runtime/dependencies/python/python.exe`（3.12）。两者均已实测通过。
+注意别碰到 Windows 商店别名（`WindowsApps/python.exe`，点了会弹应用商店）——当前 PATH 优先的是 WorkBuddy 的 Python，正常敲没问题。
 
 ## 约定
 
