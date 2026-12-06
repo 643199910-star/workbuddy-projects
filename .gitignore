@@ -9,6 +9,7 @@ undo-all.reg
 windows-tweak-backup.reg
 agent-toolkit/androws-rollback.txt
 agent-toolkit/cloudbase-auth-rollback.txt
+agent-toolkit/photos-association-backup.reg
 
 # 大体积生成物
 generated-images/*.glb
