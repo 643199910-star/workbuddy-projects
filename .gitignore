@@ -29,3 +29,4 @@ __pycache__/
 # 机器相关
 .DS_Store
 Thumbs.db
+agent-toolkit/stale-shortcuts/
